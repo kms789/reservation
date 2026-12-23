@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: reservation-mysql
+    environment:
+      MYSQL_DATABASE: root1234
+      MYSQL_USER: reservation
+      MYSQL_PASSWORD: app
+      MYSQL_ROOT_PASSWORD: app1234
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
