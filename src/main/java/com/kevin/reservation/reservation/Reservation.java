@@ -13,12 +13,12 @@ import java.time.LocalDateTime;
         name = "reservation",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_reservation_slot_member",
-                columnNames = {"slot_id", "member_id"}
+                columnNames = {"time_slot_id", "member_id"}
         )
 )
 public class Reservation {
 
-    public static final Duration HOLD_DURATION = Duration.ofMinutes(5);
+    private static final Duration HOLD_DURATION = Duration.ofMinutes(5);
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
