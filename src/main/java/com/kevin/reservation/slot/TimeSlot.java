@@ -75,4 +75,11 @@ public class TimeSlot {
     public LocalDateTime getOpenAt() {
         return openAt;
     }
+
+    public void reserveOneTeam(){
+        if(getRemainingSeats() <= 0){
+            throw new IllegalStateException("예약 가능한 자리가 없습니다.");
+        }
+        reservedCount++;
+    }
 }
